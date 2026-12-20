@@ -46,7 +46,7 @@ Utvecklad av SA7BNB, A. Isaksson 2026.
 
 ## Första start
 
-1. Anslut till wifi-nätet `WiFi-USB-xxxx` med nyckeln `wifiusb123`.
+1. Anslut till wifi-nätet `WiFi-USB-NAS` med nyckeln `wifiusb123`.
 2. Öppna `http://192.168.4.1/_sys/settings` och logga in som `admin` med lösenordet `admin123`.
 3. Lägg till dina wifi-nät.
 4. Byt admin-lösenordet och nyckeln till accesspunkten. Standardvärdena står här i klartext och ska inte lämnas kvar.

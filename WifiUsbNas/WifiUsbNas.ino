@@ -13,7 +13,7 @@
            kan bläddra, ladda upp, ladda ner, radera och skapa mappar.
   * Wifi:  Upp till 6 sparade nätverk. Stickan ansluter automatiskt till det
            starkaste som finns tillgängligt. Hittas inget startas en egen
-           accesspunkt (WiFi-USB-xxxx) så att den alltid går att nå.
+           accesspunkt (WiFi-USB-NAS) så att den alltid går att nå.
 
   Så här hålls kortet helt
   ------------------------
@@ -80,6 +80,7 @@
 #define FW_VERSION        "1.0"
 #define FW_CREDIT         "Utvecklad av SA7BNB, A. Isaksson 2026"
 #define DEFAULT_HOSTNAME  "wifiusb"       // nås som http://wifiusb.local/
+#define AP_SSID           "WiFi-USB-NAS"  // namn på den egna accesspunkten
 #define DEFAULT_AP_PASS   "wifiusb123"    // WPA2-nyckel för egna accesspunkten. BYT på inställningssidan!
 #define ADMIN_USER        "admin"         // användarnamn för inställningssidan
 #define DEFAULT_ADMIN_PASS "admin123"     // admin-lösenord från start. BYT på inställningssidan!
@@ -1668,13 +1669,9 @@ void setup() {
   if (BOOT_ANIMATION) bootAnimation();
 
   // Wifi
-  uint8_t mac[6];
   WiFi.setHostname(cfgHost.c_str());
   WiFi.mode(WIFI_STA);
-  WiFi.macAddress(mac);
-  char suffix[8];
-  snprintf(suffix, sizeof(suffix), "%02X%02X", mac[4], mac[5]);
-  apSsid = String("WiFi-USB-") + suffix;
+  apSsid = AP_SSID;
   for (int i = 0; i < netCount; i++) {
     wifiMulti.addAP(nets[i].ssid.c_str(), nets[i].pass.length() ? nets[i].pass.c_str() : NULL);
   }
